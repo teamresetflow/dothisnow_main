@@ -1,0 +1,67 @@
+{
+  "name": "do-this-now-app",
+  "version": "1.0.0",
+  "description": "Do This Now - AI Fitness App",
+  "main": "electron.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "concurrently \"node backend/start.js\" \"react-scripts start\"",
+    "build": "react-scripts build",
+    "electron:dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron:build": "npm run build && electron-builder",
+    "verify": "node scripts/verify-install.js"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=7.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.5",
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.0",
+    "classnames": "^2.5.1",
+    "cors": "^2.8.6",
+    "date-fns": "^3.3.1",
+    "dotenv": "^16.4.1",
+    "express": "^4.22.1",
+    "express-rate-limit": "^7.1.5",
+    "framer-motion": "^11.0.3",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lodash": "^4.17.21",
+    "lucide-react": "^0.300.0",
+    "react": "^18.2.0",
+    "react-chartjs-2": "^5.2.0",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.1",
+    "react-router-dom": "^6.21.3",
+    "recharts": "^2.10.0",
+    "sock-status": "^2.0.2",
+    "sqlite3": "^5.1.7",
+    "uuid": "^9.0.1",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "postcss": "^8.4.32",
+    "react-scripts": "^5.0.1",
+    "tailwindcss": "^3.4.0",
+    "wait-on": "^7.2.0"
+  },
+
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

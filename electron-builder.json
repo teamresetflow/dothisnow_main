@@ -1,0 +1,35 @@
+{
+  "appId": "com.dothisnow.app",
+  "productName": "Do This Now",
+  "directories": {
+    "output": "dist"
+  },
+  "files": [
+    "build/**/*",
+    "electron.js",
+    "package.json",
+    "public/DoThisNow.ico"
+  ],
+  "extraMetadata": {
+    "main": "electron.js"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "public/DoThisNow.ico",
+    "artifactName": "${productName}-Setup-${version}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Do This Now",
+    "installerIcon": "public/DoThisNow.ico",
+    "uninstallerIcon": "public/DoThisNow.ico"
+  }
+}
