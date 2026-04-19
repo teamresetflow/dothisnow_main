@@ -87,8 +87,8 @@ function startServer(userDataPath) {
 
     // Register routes
     app.use('/api/health-logs', healthLogsRoutes(db));
-    app.use('/api/hydration', hydrationRoutes(db));
     app.use('/api/habits', habitsRoutes(db));
+    app.use('/api/hydration', hydrationRoutes(db));
     app.use('/api/breaks', breaksRoutes(db));
     app.use('/api/goals', goalsRoutes(db));
     app.use('/api/gamification', gamificationRoutes(db));
