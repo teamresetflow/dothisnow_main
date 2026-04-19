@@ -1,3 +1,7 @@
+/**
+ * Activity Tracker Service
+ * Monitors user activity, idle time, and break patterns in the background
+ */
 
 class ActivityTracker {
   constructor() {
@@ -44,13 +48,10 @@ class ActivityTracker {
   checkActivity() {
     
     const now = Date.now();
+    
     console.log('Activity check performed');
   }
 
-  /**
-   * Get time since last break in minutes
-   * @returns {number} Minutes since last break
-   */
   getTimeSinceLastBreak() {
     if (!this.activityData.lastBreakTime) {
       return 0;
