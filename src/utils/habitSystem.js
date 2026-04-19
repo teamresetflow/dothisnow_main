@@ -35,7 +35,6 @@ export function getHabitCompletion(habit, today) {
     completed,
     target,
     percentage: Math.round(percentage),
-    remaining: Math.max(target - completed, 0),
   };
 }
 
