@@ -72,6 +72,7 @@ module.exports = (db) => {
   
   router.patch('/:date', (req, res) => {
     const { date } = req.params;
+    const updates = req.body;
     const setClause = Object.keys(updates).map(k => `${k} = ?`).join(', ');
     const values = [...Object.values(updates), date];
 
