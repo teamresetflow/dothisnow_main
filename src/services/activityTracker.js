@@ -3,18 +3,6 @@
  * Monitors user activity, idle time, and break patterns in the background
  */
 
-// Requirements:
-// - Track time since last break, active/idle time, application focus time
-// - Run tracking even when app is minimized
-// - Store activity data in database
-// - Minimal CPU/memory usage
-// - Service can be started/stopped by user
-
-/**
- * Activity Tracker Service
- * Runs in background to monitor user activity and work patterns
- */
-
 class ActivityTracker {
   constructor() {
     this.isTracking = false;
@@ -32,10 +20,6 @@ class ActivityTracker {
    * Start tracking user activity
    */
   start() {
-    // Set up interval to check activity (every 30-60 seconds)
-    // Track idle time using Electron's powerMonitor
-    // Track focus time
-    // Store data periodically
     
     if (this.isTracking) {
       console.log('Activity tracking already running');
@@ -44,12 +28,6 @@ class ActivityTracker {
 
     this.isTracking = true;
     this.activityData.sessionStart = Date.now();
-    
-    // Example: Set up tracking interval
-    // this.trackingInterval = setInterval(() => {
-    //   this.checkActivity();
-    // }, 60000); // Check every minute
-    
     console.log('Activity tracking started');
   }
 
@@ -57,10 +35,6 @@ class ActivityTracker {
    * Stop tracking user activity
    */
   stop() {
-    // Clear intervals
-    // Save final data to database
-    // Reset tracking state
-    
     if (!this.isTracking) {
       console.log('Activity tracking not running');
       return;
@@ -80,28 +54,12 @@ class ActivityTracker {
    * Called periodically by tracking interval
    */
   checkActivity() {
-    // Check if user is idle (no mouse/keyboard input)
-    // Check if app has focus
-    // Update activity counters
-    // Trigger notifications if needed
     
     const now = Date.now();
-    
-    // Example logic:
-    // const idleTime = getSystemIdleTime(); // You need to implement this
-    // if (idleTime > 300000) { // 5 minutes
-    //   this.activityData.idleTime += 60000;
-    // } else {
-    //   this.activityData.activeTime += 60000;
-    // }
     
     console.log('Activity check performed');
   }
 
-  /**
-   * Get time since last break in minutes
-   * @returns {number} Minutes since last break
-   */
   getTimeSinceLastBreak() {
     if (!this.activityData.lastBreakTime) {
       return 0;
