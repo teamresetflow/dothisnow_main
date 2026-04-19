@@ -16,9 +16,6 @@ class ActivityTracker {
     };
   }
 
-  /**
-   * Start tracking user activity
-   */
   start() {
     
     if (this.isTracking) {
@@ -28,13 +25,12 @@ class ActivityTracker {
 
     this.isTracking = true;
     this.activityData.sessionStart = Date.now();
+    
     console.log('Activity tracking started');
   }
 
-  /**
-   * Stop tracking user activity
-   */
   stop() {
+    
     if (!this.isTracking) {
       console.log('Activity tracking not running');
       return;
@@ -49,10 +45,6 @@ class ActivityTracker {
     console.log('Activity tracking stopped');
   }
 
-  /**
-   * Check current activity status
-   * Called periodically by tracking interval
-   */
   checkActivity() {
     
     const now = Date.now();
