@@ -6,7 +6,7 @@ import {
   CheckSquare,
   PlayCircle,
   FolderKanban,
-  
+  Heart,
   Activity,
   X,
   Settings,
@@ -42,7 +42,7 @@ const navGroups = [
     title: "Main",
     items: [
       { key: "do-this-now", label: "AI Recommendations", icon: LayoutDashboard },
-      
+      { key: "health-log", label: "Health Log", icon: Heart },
       { key: "insights", label: "Insights", icon: FileBarChart2 },
     ],
   },
@@ -54,8 +54,8 @@ const navGroups = [
       { key: "posture-check", label: "Posture Check", icon: Activity },
       { key: "hydration", label: "Hydration", icon: Activity },
       { key: "mini-workout", label: "Mini Workout", icon: PlayCircle },
-      
-      
+      { key: "relax-breathing", label: "Relax & Breathing", icon: Heart },
+      { key: "mood-boost", label: "Mood Boost", icon: Heart },
     ],
   },
   {
