@@ -7,7 +7,6 @@ const rateLimit = require('express-rate-limit');
 const { initDatabase, setAppDataPath } = require('./database');
 const healthLogsRoutes = require('./routes/healthLogs');
 const hydrationRoutes = require('./routes/hydration');
-const habitsRoutes = require('./routes/habits');
 const breaksRoutes = require('./routes/breaks');
 const goalsRoutes = require('./routes/goals');
 const gamificationRoutes = require('./routes/gamification');
@@ -88,7 +87,6 @@ function startServer(userDataPath) {
     // Register routes
     app.use('/api/health-logs', healthLogsRoutes(db));
     app.use('/api/hydration', hydrationRoutes(db));
-    app.use('/api/habits', habitsRoutes(db));
     app.use('/api/breaks', breaksRoutes(db));
     app.use('/api/goals', goalsRoutes(db));
     app.use('/api/gamification', gamificationRoutes(db));
