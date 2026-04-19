@@ -27,8 +27,7 @@ module.exports = (db) => {
       }
     );
   });
-
-  // Create or update health log
+  
   router.post('/', (req, res) => {
     const { date, ...data } = req.body;
     
@@ -70,11 +69,9 @@ module.exports = (db) => {
       }
     );
   });
-
-  // Update specific field
+  
   router.patch('/:date', (req, res) => {
     const { date } = req.params;
-    const updates = req.body;
     const setClause = Object.keys(updates).map(k => `${k} = ?`).join(', ');
     const values = [...Object.values(updates), date];
 
