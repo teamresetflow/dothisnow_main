@@ -7,7 +7,6 @@ async function testHabitsPage() {
   console.log('='.repeat(60));
 
   try {
-    // 1. Get all habits
     console.log('\n1️⃣ Testing: GET /api/habits');
     const habits = await axios.get(`${BASE_URL}/habits`);
     console.log(`   ✅ Success: Found ${habits.data.length} habits`);
@@ -19,7 +18,6 @@ async function testHabitsPage() {
       });
     }
 
-    // 2. Test creating a habit
     console.log('\n2️⃣ Testing: POST /api/habits (Create new habit)');
     const newHabit = await axios.post(`${BASE_URL}/habits`, {
       name: 'Morning Exercise',
@@ -31,7 +29,6 @@ async function testHabitsPage() {
     });
     console.log(`   ✅ Success: Created habit ID ${newHabit.data.id}`);
 
-    // 3. Test completing a habit
     if (habits.data.length > 0) {
       const habitId = habits.data[0].id;
       console.log(`\n3️⃣ Testing: POST /api/habits/${habitId}/complete`);
@@ -39,7 +36,6 @@ async function testHabitsPage() {
       console.log(`   ✅ Success: Habit completed`);
     }
 
-    // 4. Test updating a habit
     if (habits.data.length > 0) {
       const habitId = habits.data[0].id;
       console.log(`\n4️⃣ Testing: PUT /api/habits/${habitId} (Update habit)`);
@@ -54,7 +50,6 @@ async function testHabitsPage() {
       console.log(`   ✅ Success: Habit updated`);
     }
 
-    // 5. Get habit completions
     if (habits.data.length > 0) {
       const habitId = habits.data[0].id;
       const today = new Date().toISOString().split('T')[0];
@@ -65,7 +60,6 @@ async function testHabitsPage() {
       console.log(`   ✅ Success: Found ${completions.data.length} completions`);
     }
 
-    // 6. Test deleting a habit
     if (newHabit.data.id) {
       console.log(`\n6️⃣ Testing: DELETE /api/habits/${newHabit.data.id}`);
       await axios.delete(`${BASE_URL}/habits/${newHabit.data.id}`);
