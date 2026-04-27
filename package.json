@@ -5,7 +5,7 @@
   "main": "electron.js",
   "homepage": "./",
   "scripts": {
-    "start": "concurrently \"node backend/start.js\" \"react-scripts start\"",
+    "start": "concurrently \"node backend/start.js\" \"PORT=3000 react-scripts start\"",
     "build": "react-scripts build",
     "electron:dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && electron .\"",
     "electron:build": "npm run build && electron-builder",
@@ -16,6 +16,7 @@
     "npm": ">=7.0.0"
   },
   "dependencies": {
+    "@tensorflow/tfjs-node": "^4.22.0",
     "axios": "^1.6.5",
     "bcryptjs": "^2.4.3",
     "chart.js": "^4.4.0",
@@ -51,7 +52,6 @@
     "tailwindcss": "^3.4.0",
     "wait-on": "^7.2.0"
   },
-
   "browserslist": {
     "production": [
       ">0.2%",
